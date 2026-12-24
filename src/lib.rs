@@ -44,6 +44,7 @@ pub struct App {
     pub login_attempts: Mutex<HashMap<String, (i64, u32)>>,
     pub(crate) provider_sessions: providers::SessionLocks,
     pub(crate) provider_preflights: Mutex<HashMap<String, (i64, providers::Provider)>>,
+    pub provider_solver: Mutex<providers::ProviderSolverSettings>,
     pub web_dir: std::path::PathBuf,
 }
 pub type Shared = Arc<App>;
@@ -375,6 +376,7 @@ pub fn new_app(data_dir: &std::path::Path, web_dir: std::path::PathBuf) -> Resul
         login_attempts: Mutex::new(HashMap::new()),
         provider_sessions: Default::default(),
         provider_preflights: Mutex::new(HashMap::new()),
+        provider_solver: Mutex::new(providers::solver_settings_from_env(&env_values)),
         web_dir,
     }))
 }
